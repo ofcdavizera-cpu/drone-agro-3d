@@ -1,5 +1,5 @@
 
-name: Preparar Drone Agro 3D
+name: Gerar APK Drone Agro 3D
 
 on:
   workflow_dispatch:
@@ -23,15 +23,39 @@ jobs:
           unzip -q agricultural-drone-simulator-development.zip -d app_temp
           cp -a app_temp/. app/
 
-      - name: Instalar dependências e compilar
+      - name: Instalar dependências
         run: |
           cd app
           npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Configurar Capacitor
+        run: |
+          cd app
+          npx cap init "Drone Agro 3D" "com.droneagro.simulator" --web-dir=out
+
+      - name: Compilar jogo
+        run: |
+          cd app
           npm run build
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
 
+      - name: Preparar Android
+        run: |
+          cd app
+          npx cap add android
+          npx cap sync android
 
+      - name: Gerar APK
+        run: |
+          cd app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drone-Agro-3D-APK
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
 
 
 
