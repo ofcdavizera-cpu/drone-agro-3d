@@ -22,11 +22,14 @@ jobs:
           mkdir app
           ZIP=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
           unzip -q "$ZIP" -d app
-          echo "Arquivos extraídos:"
+          echo "Pastas encontradas:"
           find app -name package.json
 
       - name: Instalar dependências e compilar
         run: |
-          cd app/agricultural-drone-simulator-development
+          APP_DIR=$(dirname "$(find app -name package.json -print -quit)")
+          echo "Pasta do projeto: $APP_DIR"
+          cd "$APP_DIR"
           npm install
           npm run build
+
