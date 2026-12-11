@@ -1,0 +1,32 @@
+
+name: Preparar Drone Agro 3D
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extrair projeto
+        run: |
+          mkdir app
+          ZIP=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          unzip -q "$ZIP" -d app
+          echo "Arquivos extraídos:"
+          find app -name package.json
+
+      - name: Instalar dependências e compilar
+        run: |
+          cd app/agricultural-drone-simulator-development
+          npm install
+          npm run build
