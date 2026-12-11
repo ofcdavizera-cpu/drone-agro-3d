@@ -35,6 +35,8 @@ jobs:
           npx cap init "Drone Agro 3D" "com.droneagro.simulator" --web-dir=out
 
       - name: Compilar jogo
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
         run: |
           cd app
           npm run build
