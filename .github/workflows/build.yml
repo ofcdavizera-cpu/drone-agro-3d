@@ -17,28 +17,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Extrair projeto
+      - name: Verificar arquivos
         run: |
-          mkdir app
-          ZIP=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
-          unzip -q "$ZIP" -d app
-          echo "Pastas encontradas:"
-          find app -name package.json
-
-            - name: Verificar arquivos
-        run: |
-          echo "Conteúdo do repositório:"
+          echo "CONTEUDO DO REPOSITORIO:"
           ls -la
-          echo "Arquivos ZIP:"
+          echo "ARQUIVOS ZIP:"
           find . -type f -name "*.zip"
-          echo "Pacotes encontrados:"
+          echo "PACOTES ENCONTRADOS:"
           find . -name package.json
-        run: |
-          APP_DIR=$(dirname "$(find app -name package.json -print -quit)")
-          echo "Pasta do projeto: $APP_DIR"
-          cd "$APP_DIR"
-          npm install
-          npm run build
+
 
 
 
