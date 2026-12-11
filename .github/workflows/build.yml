@@ -17,14 +17,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Verificar arquivos
+      - name: Extrair e localizar projeto
         run: |
-          echo "CONTEUDO DO REPOSITORIO:"
-          ls -la
-          echo "ARQUIVOS ZIP:"
-          find . -type f -name "*.zip"
-          echo "PACOTES ENCONTRADOS:"
-          find . -name package.json
+          mkdir app
+          unzip -q agricultural-drone-simulator-development.zip -d app
+
+          echo "ESTRUTURA DO ZIP:"
+          find app -maxdepth 4 -type f | head -100
+
+          echo "PACKAGE.JSON ENCONTRADOS:"
+          find app -name package.json
+
 
 
 
