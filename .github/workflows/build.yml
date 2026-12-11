@@ -25,11 +25,19 @@ jobs:
           echo "Pastas encontradas:"
           find app -name package.json
 
-      - name: Instalar dependências e compilar
+            - name: Verificar arquivos
+        run: |
+          echo "Conteúdo do repositório:"
+          ls -la
+          echo "Arquivos ZIP:"
+          find . -type f -name "*.zip"
+          echo "Pacotes encontrados:"
+          find . -name package.json
         run: |
           APP_DIR=$(dirname "$(find app -name package.json -print -quit)")
           echo "Pasta do projeto: $APP_DIR"
           cd "$APP_DIR"
           npm install
           npm run build
+
 
