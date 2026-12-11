@@ -17,16 +17,18 @@ jobs:
         with:
           node-version: 22
 
-      - name: Extrair e localizar projeto
+      - name: Extrair projeto
         run: |
           mkdir app
-          unzip -q agricultural-drone-simulator-development.zip -d app
+          unzip -q agricultural-drone-simulator-development.zip -d app_temp
+          cp -a app_temp/. app/
 
-          echo "ESTRUTURA DO ZIP:"
-          find app -maxdepth 4 -type f | head -100
+      - name: Instalar dependências e compilar
+        run: |
+          cd app
+          npm install
+          npm run build
 
-          echo "PACKAGE.JSON ENCONTRADOS:"
-          find app -name package.json
 
 
 
